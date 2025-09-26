@@ -37,7 +37,7 @@ class TraceQGISDockWidget(QDockWidget, FORM_CLASS):
         set_max_tickSlider(max) : Définit la valeur maximale admissible pour le slider.
         set_value_tickSlider(value) : Ajuste la valeur du slider et met à jour les affichages du tick courant et équivalent.
     """
-    signal_focus_changed = pyqtSignal(str)
+    signal_focus_changed = pyqtSignal(int)
     signal_tick_changed = pyqtSignal(int)
     signal_speed_changed = pyqtSignal(int)
     signal_toggle_timer = pyqtSignal(int)
@@ -128,14 +128,13 @@ class TraceQGISDockWidget(QDockWidget, FORM_CLASS):
             self.radio_layout.addWidget(btn, row, col)
             i += 1
 
-    def on_radio_changed(self, id_):
+    def on_radio_changed(self):
         """
         Met à jour le focus de LayerTraceQGIS lors du changement de sélection radio.
-
-        Paramètres:
-        id_ : Identifiant de l'élément sélectionné.
+        Cette méthode est appelée lorsque l'utilisateur change la sélection dans le groupe de boutons radio.
         """
-        self.signal_focus_changed.emit(self.get_focus())
+        id = self.get_focus() or 0  # Valeur par défaut 0 si None      
+        self.signal_focus_changed.emit(id)
 
     def get_vitesse(self) -> int:
         """

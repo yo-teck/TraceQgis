@@ -396,7 +396,7 @@ class LayerTraceQGIS(QObject):
 
             self.signal_tick_changed.emit(self.tick)
         except Exception as e:
-            QMessageBox.warning(self, "Erreur", str(e))
+            QMessageBox.warning(iface.mainWindow(), "Erreur", str(e))
             self.stop_timer()
             return False
 
@@ -520,7 +520,7 @@ class LayerTraceQGIS(QObject):
             if not self.is_loaded_by_id(action.entity_id):
                 action.execute()
             else:
-                QgsMessageLog.logMessage("Action non traité car entity load\n" + str(action), "Trace QGIS", level=Qgis.Info)
+                QgsMessageLog.logMessage("Action non traitée car entity load\n" + str(action), "Trace QGIS", level=Qgis.Info)
 
         self.refresh_load()
 
@@ -620,7 +620,7 @@ class LayerTraceQGIS(QObject):
 
         if point1 == point2:
             QgsMessageLog.logMessage(
-                f"Les deux points sont identiques, aucune ligne tracée.",
+                "Les deux points sont identiques, aucune ligne tracée.",
                 level=Qgis.Warning)
             return
 
@@ -698,6 +698,7 @@ class LayerTraceQGIS(QObject):
             return
 
         center = focusEntity.feature.geometry().centroid().asPoint()
+       
         iface.mapCanvas().setCenter(center)
         iface.mapCanvas().refresh()
 
