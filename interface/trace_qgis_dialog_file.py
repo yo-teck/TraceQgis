@@ -1,4 +1,3 @@
-import json
 import os
 
 from qgis._core import QgsMessageLog, Qgis
@@ -127,7 +126,7 @@ class TraceQGISDialogFile(QtWidgets.QDialog, FORM_CLASS):
         QMessageBox.information(
             None,
             "Template généré",
-            f"Le template a bien été généré. Veuillez le remplir et le retourner"
+            "Le template a bien été généré. Veuillez le remplir et le retourner"
         )
     def validate(self):
         """

@@ -167,7 +167,7 @@ class TraceQGIS:
             "end_at": 40,
             "entity_id": 6,
             "entity_id2": 1,
-            "text": "Envoie du message"
+            "text": "Envoi du message"
         }
         actions.append(test_action_arrow)
 
